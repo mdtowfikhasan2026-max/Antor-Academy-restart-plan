@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Antor Academy — YouTube Restart Master Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #07091A;
+    --bg2: #0D1128;
+    --card: #111827;
+    --card2: #0D1424;
+    --border: #1C2A42;
+    --gold: #F59E0B;
+    --gold2: #FCD34D;
+    --green: #10B981;
+    --blue: #3B82F6;
+    --purple: #8B5CF6;
+    --red: #EF4444;
+    --text: #F1F5F9;
+    --text2: #94A3B8;
+    --muted: #3D5068;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Hind Siliguri', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* BG grain */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.6;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(160deg, #0D1535 0%, #070B1E 60%);
+    border-bottom: 1px solid var(--border);
+    padding: 28px 20px 0;
+    position: relative;
+    z-index: 10;
+  }
+
+  .header-inner { max-width: 820px; margin: 0 auto; }
+
+  .badge-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+
+  .badge {
+    border-radius: 6px;
+    padding: 4px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+  .badge-gold { background: var(--gold); color: #000; }
+  .badge-dark { background: #1A2540; color: var(--text2); }
+
+  .header h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(24px, 5vw, 34px);
+    font-weight: 800;
+    background: linear-gradient(90deg, #F59E0B 0%, #FBBF24 60%, #FDE68A 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.1;
+    margin-bottom: 4px;
+  }
+
+  .header p { color: var(--text2); font-size: 13px; margin-bottom: 20px; }
+
+  /* TABS */
+  .tabs {
+    display: flex;
+    gap: 3px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+
+  .tab {
+    background: transparent;
+    color: var(--text2);
+    border: none;
+    border-radius: 8px 8px 0 0;
+    padding: 10px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    font-family: 'Hind Siliguri', sans-serif;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .tab.active {
+    background: var(--gold);
+    color: #000;
+  }
+  .tab:not(.active):hover { background: #1A2540; color: var(--text); }
+
+  /* CONTENT */
+  .content {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 24px 16px 60px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .section { display: none; }
+  .section.active { display: block; animation: fadeUp 0.3s ease; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 14px;
+  }
+
+  .card-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card-sub {
+    font-size: 12px;
+    color: var(--text2);
+    margin-bottom: 12px;
+  }
+
+  /* STAT ROW */
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 10px;
+    text-align: center;
+  }
+
+  .stat-icon { font-size: 22px; margin-bottom: 6px; }
+  .stat-val { font-size: 14px; font-weight: 700; margin-bottom: 3px; }
+  .stat-label { font-size: 11px; color: var(--muted); }
+
+  /* PILLAR */
+  .pillar {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 14px;
+    background: var(--card2);
+    border-radius: 10px;
+    margin-bottom: 10px;
+    border-left: 3px solid;
+  }
+  .pillar-icon { font-size: 20px; flex-shrink: 0; }
+  .pillar-title { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+  .pillar-topics { font-size: 12px; color: var(--muted); }
+
+  /* CHECKLIST */
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .check-item:last-child { border-bottom: none; }
+  .check-box {
+    width: 20px; height: 20px;
+    border: 2px solid var(--gold);
+    border-radius: 4px;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    transition: all 0.2s;
+  }
+  .check-item.done .check-box { background: var(--gold); color: #000; }
+  .check-item.done span { color: var(--muted); text-decoration: line-through; }
+
+  /* CODE BOX */
+  .code-box {
+    background: var(--card2);
+    border-radius: 8px;
+    padding: 14px;
+    font-size: 13px;
+    line-height: 1.9;
+    white-space: pre-line;
+    border: 1px solid var(--border);
+  }
+
+  /* TAGS */
+  .tag-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    border-radius: 6px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  /* BRANDING TABLE */
+  .info-row {
+    display: flex;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .info-row:last-child { border-bottom: none; }
+  .info-label { color: var(--muted); font-size: 12px; font-weight: 700; width: 130px; flex-shrink: 0; padding-top: 2px; }
+
+  /* CALENDAR */
+  .week-block { margin-bottom: 12px; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+
+  .week-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    cursor: pointer;
+    background: var(--card);
+    transition: background 0.2s;
+  }
+  .week-header:hover { background: #141E30; }
+
+  .week-dot { width: 10px; height: 10px; border-radius: 50%; margin-right: 10px; }
+  .week-title-row { display: flex; align-items: center; font-weight: 700; font-size: 14px; }
+  .week-arrow { color: var(--muted); font-size: 12px; transition: transform 0.2s; }
+  .week-arrow.open { transform: rotate(180deg); }
+
+  .week-body { display: none; border-top: 1px solid var(--border); }
+  .week-body.open { display: block; }
+
+  .day-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 10px 20px;
+    border-bottom: 1px solid #0A0F1E;
+    font-size: 12px;
+  }
+  .day-row:last-child { border-bottom: none; }
+  .day-num { font-weight: 700; width: 44px; flex-shrink: 0; }
+  .day-type { color: var(--text2); width: 90px; flex-shrink: 0; }
+  .day-title { color: var(--text); font-size: 13px; }
+
+  /* SCRIPTS */
+  .script-step {
+    background: var(--card2);
+    border-radius: 10px;
+    padding: 13px 15px;
+    margin-bottom: 10px;
+    border-left: 3px solid;
+  }
+  .step-label { font-size: 12px; font-weight: 700; margin-bottom: 6px; }
+  .step-example { font-size: 13px; font-style: italic; color: var(--text); line-height: 1.6; }
+
+  /* RULES BOX */
+  .rules-box {
+    background: #100D00;
+    border: 1px solid #3D2D00;
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 14px;
+  }
+  .rules-box .card-title { color: var(--gold); }
+  .rule-item {
+    display: flex;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid #3D2D00;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .rule-item:last-child { border-bottom: none; }
+  .rule-num { color: var(--gold); font-weight: 700; }
+
+  /* SEO */
+  .tag-green { background: #0D1F0D; color: #6EE7B7; border: 1px solid #1A3D1A; }
+  .tag-blue { background: #0D1424; color: #93C5FD; border: 1px solid #1A2D4D; }
+  .tag-purple { background: #140D1F; color: #C4B5FD; border: 1px solid #2D1A4D; }
+
+  /* GROWTH */
+  .growth-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 12px;
+  }
+  .phase-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .phase-icon { font-size: 24px; }
+  .phase-label { font-size: 11px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+  .phase-title { font-size: 15px; font-weight: 700; color: var(--text); }
+  .tip-item {
+    display: flex;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .tip-item:last-child { border-bottom: none; }
+  .tip-arrow { color: var(--gold); font-weight: 700; flex-shrink: 0; }
+
+  /* TARGET BOX */
+  .target-box {
+    background: linear-gradient(135deg, #120E00, #0A0F1E);
+    border: 1px solid var(--gold);
+    border-radius: 14px;
+    padding: 24px 20px;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+  .target-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .target-item {
+    background: var(--card2);
+    border-radius: 10px;
+    padding: 14px 8px;
+  }
+  .target-val { font-size: 20px; font-weight: 800; color: var(--gold); }
+  .target-label { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+  /* COPY BTN */
+  .copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #1A2540;
+    color: var(--text2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-family: 'Hind Siliguri', sans-serif;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: all 0.2s;
+  }
+  .copy-btn:hover { background: var(--gold); color: #000; border-color: var(--gold); }
+  .copy-btn.copied { background: var(--green); color: #fff; border-color: var(--green); }
+
+  @media (max-width: 480px) {
+    .stat-row { grid-template-columns: repeat(3, 1fr); }
+    .day-type { display: none; }
+    .info-label { width: 100px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="badge-row">
+      <span class="badge badge-gold">RESTART 2025</span>
+      <span class="badge badge-dark">@DreamMakerCoaching</span>
+      <span class="badge badge-dark">Daily Shorts</span>
+    </div>
+    <h1>Antor Academy</h1>
+    <p>YouTube Channel Restart — Complete Master Plan</p>
+
+    <div class="tabs" id="tabs">
+      <button class="tab active" onclick="showTab(0)">🏠 Overview</button>
+      <button class="tab" onclick="showTab(1)">📺 Channel Setup</button>
+      <button class="tab" onclick="showTab(2)">📅 30-Day Calendar</button>
+      <button class="tab" onclick="showTab(3)">🎬 Script Templates</button>
+      <button class="tab" onclick="showTab(4)">🔍 SEO & Keywords</button>
+      <button class="tab" onclick="showTab(5)">📈 Growth Strategy</button>
+    </div>
+  </div>
+</div>
+
+<div class="content">
+
+  <!-- ========== OVERVIEW ========== -->
+  <div class="section active" id="sec0">
+
+    <div class="stat-row">
+      <div class="stat-card">
+        <div class="stat-icon">📱</div>
+        <div class="stat-val" style="color:var(--gold)">Daily Shorts</div>
+        <div class="stat-label">Content Format</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🎓</div>
+        <div class="stat-val" style="color:var(--green)">SSC & HSC</div>
+        <div class="stat-label">Target Students</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🚀</div>
+        <div class="stat-val" style="color:var(--blue)">এখনই</div>
+        <div class="stat-label">Launch</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title" style="color:var(--text2);font-size:12px;text-transform:uppercase;letter-spacing:1px;">৫টি Content Pillar</div>
+
+      <div class="pillar" style="border-color:#F59E0B">
+        <div class="pillar-icon">📊</div>
+        <div>
+          <div class="pillar-title" style="color:#F59E0B">হিসাব ও ফিন্যান্স</div>
+          <div class="pillar-topics">ডেবিট-ক্রেডিট ৬০ সেকেন্ডে &nbsp;•&nbsp; Cash Flow কী? &nbsp;•&nbsp; Trial Balance বোঝার ট্রিক</div>
+        </div>
+      </div>
+
+      <div class="pillar" style="border-color:#10B981">
+        <div class="pillar-icon">📝</div>
+        <div>
+          <div class="pillar-title" style="color:#10B981">পরীক্ষার টিপস</div>
+          <div class="pillar-topics">MCQ কৌশল &nbsp;•&nbsp; শেষ মুহূর্তের প্রস্তুতি &nbsp;•&nbsp; সিলেবাস বিশ্লেষণ</div>
+        </div>
+      </div>
+
+      <div class="pillar" style="border-color:#3B82F6">
+        <div class="pillar-icon">💼</div>
+        <div>
+          <div class="pillar-title" style="color:#3B82F6">Commerce জীবন</div>
+          <div class="pillar-topics">Commerce পড়ে কী হওয়া যায় &nbsp;•&nbsp; CA হওয়ার রোডম্যাপ &nbsp;•&nbsp; ভবিষ্যৎ ক্যারিয়ার</div>
+        </div>
+      </div>
+
+      <div class="pillar" style="border-color:#8B5CF6">
+        <div class="pillar-icon">🧠</div>
+        <div>
+          <div class="pillar-title" style="color:#8B5CF6">Concept Clarity</div>
+          <div class="pillar-topics">Economics সহজ ভাষায় &nbsp;•&nbsp; Business Studies হ্যাক &nbsp;•&nbsp; Finance Formula Shortcut</div>
+        </div>
+      </div>
+
+      <div class="pillar" style="border-color:#EF4444; margin-bottom:0">
+        <div class="pillar-icon">🔥</div>
+        <div>
+          <div class="pillar-title" style="color:#EF4444">Motivation</div>
+          <div class="pillar-topics">পড়ালেখায় মনোযোগ &nbsp;•&nbsp; Result খারাপ হলে কী করবে &nbsp;•&nbsp; Commerce নিয়ে ভুল ধারণা</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title" style="color:var(--text2);font-size:12px;text-transform:uppercase;letter-spacing:1px;">✅ Launch Checklist</div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><span>Channel About Section আপডেট করো (নিচে দেওয়া আছে)</span></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><span>Channel Art / Banner নতুন করো</span></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><span>প্রথম Comeback Short record করো</span></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><span>Facebook Page ও WhatsApp-এ announce করো</span></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><span>YouTube Community Post করো</span></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><span>Daily upload routine set করো</span></div>
+    </div>
+  </div>
+
+  <!-- ========== CHANNEL SETUP ========== -->
+  <div class="section" id="sec1">
+
+    <div class="card">
+      <div class="card-title" style="color:var(--gold)">📝 Channel Name</div>
+      <div class="card-sub">YouTube Studio → Customization → Basic Info</div>
+      <div class="code-box" style="font-size:17px;font-weight:700;">Antor Academy</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title" style="color:var(--gold)">📄 Channel Description (About)</div>
+      <div class="card-sub">Copy করে YouTube Studio → About-এ paste করো</div>
+      <div class="code-box" id="aboutText">স্বাগতম Antor Academy-তে! 🎓
+
+আমি Antor Sir — SSC ও HSC Commerce শিক্ষার্থীদের জন্য সহজ বাংলায় Accounting, Finance, Economics ও Business Studies শেখাই।
+
+✅ প্রতিদিন Short Video
+✅ Concept একদম সহজ ভাষায়
+✅ পরীক্ষার Smart Tips
+✅ Career Guidance for Commerce Students
+
+📌 SSC ও HSC Commerce শিক্ষার্থীরা Subscribe করো — আজই তোমার পড়াশোনা সহজ হয়ে যাবে!
+
+📲 WhatsApp: [তোমার নম্বর]
+📘 Facebook: [Page Link]</div>
+      <button class="copy-btn" onclick="copyText('aboutText', this)">📋 Copy করো</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title" style="color:var(--gold)">🏷️ Channel Tags</div>
+      <div class="card-sub">YouTube Studio → Settings → Channel → Basic Info</div>
+      <div class="tag-row">
+        <span class="tag tag-green">Antor Academy</span>
+        <span class="tag tag-green">Antor Sir</span>
+        <span class="tag tag-green">HSC Accounting</span>
+        <span class="tag tag-green">SSC Finance</span>
+        <span class="tag tag-green">Commerce Bangladesh</span>
+        <span class="tag tag-green">HSC Business Studies</span>
+        <span class="tag tag-blue">Accounting সহজ বাংলায়</span>
+        <span class="tag tag-blue">HSC Commerce tips</span>
+        <span class="tag tag-blue">Journal Entry বাংলা</span>
+        <span class="tag tag-blue">Trial Balance শেখো</span>
+        <span class="tag tag-blue">Finance for beginners Bangladesh</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title" style="color:var(--gold)">🎨 Channel Branding Guide</div>
+      <div class="info-row"><span class="info-label">Profile Picture</span><span>হাসিমাখা ছবি — সাদা বা হলুদ background-এ</span></div>
+      <div class="info-row"><span class="info-label">Banner Color</span><span>Dark Navy + Yellow (#F59E0B) — Antor Academy brand color</span></div>
+      <div class="info-row"><span class="info-label">Banner Text</span><span>"SSC & HSC Commerce | প্রতিদিন নতুন কিছু শেখো"</span></div>
+      <div class="info-row"><span class="info-label">Shorts Thumbnail</span><span>বড় বাংলা headline + তোমার face — ৯:১৬ ratio</span></div>
+    </div>
+  </div>
+
+  <!-- ========== 30-DAY CALENDAR ========== -->
+  <div class="section" id="sec2">
+
+    <!-- Week 1 -->
+    <div class="week-block">
+      <div class="week-header" onclick="toggleWeek(this)">
+        <div class="week-title-row">
+          <div class="week-dot" style="background:#F59E0B"></div>
+          সপ্তাহ ১ — Comeback Announcement
+        </div>
+        <div class="week-arrow open">▼</div>
+      </div>
+      <div class="week-body open">
+        <div class="day-row"><span class="day-num" style="color:#F59E0B">দিন ১</span><span class="day-type">🔥 Comeback</span><span class="day-title">"আমি ফিরে এসেছি" — Antor Sir-এর ঘোষণা</span></div>
+        <div class="day-row"><span class="day-num" style="color:#F59E0B">দিন ২</span><span class="day-type">📊 Concept</span><span class="day-title">ডেবিট মানে কী আসলে? ৬০ সেকেন্ডে বোঝো</span></div>
+        <div class="day-row"><span class="day-num" style="color:#F59E0B">দিন ৩</span><span class="day-type">💼 Career</span><span class="day-title">Commerce পড়লে কী হওয়া যায়? সত্যিটা জানো</span></div>
+        <div class="day-row"><span class="day-num" style="color:#F59E0B">দিন ৪</span><span class="day-type">📝 Exam Tip</span><span class="day-title">HSC Accounting MCQ-তে ১০০% পেতে এই ট্রিক</span></div>
+        <div class="day-row"><span class="day-num" style="color:#F59E0B">দিন ৫</span><span class="day-type">🧠 Concept</span><span class="day-title">Trial Balance আর Balance Sheet-এর পার্থক্য</span></div>
+        <div class="day-row"><span class="day-num" style="color:#F59E0B">দিন ৬</span><span class="day-type">🔥 Motivation</span><span class="day-title">Commerce নেওয়া কি ভুল ছিল? সৎ উত্তর</span></div>
+        <div class="day-row"><span class="day-num" style="color:#F59E0B">দিন ৭</span><span class="day-type">❓ Q&A</span><span class="day-title">তোমাদের প্রশ্নের উত্তর — পর্ব ১</span></div>
+      </div>
+    </div>
+
+    <!-- Week 2 -->
+    <div class="week-block">
+      <div class="week-header" onclick="toggleWeek(this)">
+        <div class="week-title-row">
+          <div class="week-dot" style="background:#10B981"></div>
+          সপ্তাহ ২ — Education Content Push
+        </div>
+        <div class="week-arrow">▼</div>
+      </div>
+      <div class="week-body">
+        <div class="day-row"><span class="day-num" style="color:#10B981">দিন ৮</span><span class="day-type">📊 Concept</span><span class="day-title">Journal Entry মুখস্থ নয়, বুঝে করো</span></div>
+        <div class="day-row"><span class="day-num" style="color:#10B981">দিন ৯</span><span class="day-type">💼 Career</span><span class="day-title">CA হতে কত টাকা লাগে? সম্পূর্ণ হিসাব</span></div>
+        <div class="day-row"><span class="day-num" style="color:#10B981">দিন ১০</span><span class="day-type">📝 Exam Tip</span><span class="day-title">SSC Finance পরীক্ষায় কমন আসে এই ৫টি</span></div>
+        <div class="day-row"><span class="day-num" style="color:#10B981">দিন ১১</span><span class="day-type">🧠 Concept</span><span class="day-title">Revenue vs Capital Expenditure — সহজ ভাষায়</span></div>
+        <div class="day-row"><span class="day-num" style="color:#10B981">দিন ১২</span><span class="day-type">🔥 Motivation</span><span class="day-title">রিজাল্ট খারাপ হলে কী করবে — বাস্তব কথা</span></div>
+        <div class="day-row"><span class="day-num" style="color:#10B981">দিন ১৩</span><span class="day-type">📊 Concept</span><span class="day-title">Depreciation কেন হয়? Real Life উদাহরণ</span></div>
+        <div class="day-row"><span class="day-num" style="color:#10B981">দিন ১৪</span><span class="day-type">❓ Poll</span><span class="day-title">তোমার কোন Chapter সবচেয়ে কঠিন? (Community Poll)</span></div>
+      </div>
+    </div>
+
+    <!-- Week 3 -->
+    <div class="week-block">
+      <div class="week-header" onclick="toggleWeek(this)">
+        <div class="week-title-row">
+          <div class="week-dot" style="background:#3B82F6"></div>
+          সপ্তাহ ৩ — Viral Content Focus
+        </div>
+        <div class="week-arrow">▼</div>
+      </div>
+      <div class="week-body">
+        <div class="day-row"><span class="day-num" style="color:#3B82F6">দিন ১৫</span><span class="day-type">🔥 Hook</span><span class="day-title">"যে ভুলে সবাই Accounting-এ ফেল করে"</span></div>
+        <div class="day-row"><span class="day-num" style="color:#3B82F6">দিন ১৬</span><span class="day-type">📊 Concept</span><span class="day-title">Cash Book vs Pass Book — ৫টি পার্থক্য</span></div>
+        <div class="day-row"><span class="day-num" style="color:#3B82F6">দিন ১৭</span><span class="day-type">💼 Career</span><span class="day-title">BBA vs B.Com — কোনটা ভালো?</span></div>
+        <div class="day-row"><span class="day-num" style="color:#3B82F6">দিন ১৮</span><span class="day-type">📝 Exam Tip</span><span class="day-title">পরীক্ষার আগের রাতে কী করবে, কী করবে না</span></div>
+        <div class="day-row"><span class="day-num" style="color:#3B82F6">দিন ১৯</span><span class="day-type">🧠 Concept</span><span class="day-title">Economics-এর চাহিদা বিধি — Real Life-এ দেখো</span></div>
+        <div class="day-row"><span class="day-num" style="color:#3B82F6">দিন ২০</span><span class="day-type">🔥 Motivation</span><span class="day-title">Science থেকে Commerce-এ আসা কি ঠিক হয়েছে?</span></div>
+        <div class="day-row"><span class="day-num" style="color:#3B82F6">দিন ২১</span><span class="day-type">📊 Formula</span><span class="day-title">Accounting-এর ১০টি Formula — মনে রাখার কৌশল</span></div>
+      </div>
+    </div>
+
+    <!-- Week 4 -->
+    <div class="week-block">
+      <div class="week-header" onclick="toggleWeek(this)">
+        <div class="week-title-row">
+          <div class="week-dot" style="background:#8B5CF6"></div>
+          সপ্তাহ ৪ — Community Building
+        </div>
+        <div class="week-arrow">▼</div>
+      </div>
+      <div class="week-body">
+        <div class="day-row"><span class="day-num" style="color:#8B5CF6">দিন ২২</span><span class="day-type">💬 Story</span><span class="day-title">আমার ছাত্রের সাফল্যের গল্প — Reaction</span></div>
+        <div class="day-row"><span class="day-num" style="color:#8B5CF6">দিন ২৩</span><span class="day-type">📊 Concept</span><span class="day-title">Income Statement তৈরির Step-by-Step</span></div>
+        <div class="day-row"><span class="day-num" style="color:#8B5CF6">দিন ২৪</span><span class="day-type">📝 Exam Tip</span><span class="day-title">HSC পরীক্ষার ৩০ দিন আগে এই Routine Follow করো</span></div>
+        <div class="day-row"><span class="day-num" style="color:#8B5CF6">দিন ২৫</span><span class="day-type">🧠 Concept</span><span class="day-title">Ratio Analysis কেন শিখবে? Job Interview-তে লাগে!</span></div>
+        <div class="day-row"><span class="day-num" style="color:#8B5CF6">দিন ২৬</span><span class="day-type">💼 Career</span><span class="day-title">Commerce-এ পড়ে বিদেশে যাওয়া কি সম্ভব?</span></div>
+        <div class="day-row"><span class="day-num" style="color:#8B5CF6">দিন ২৭</span><span class="day-type">🔥 Motivation</span><span class="day-title">Antor Sir-এর নিজের ছাত্র জীবনের গল্প</span></div>
+        <div class="day-row"><span class="day-num" style="color:#8B5CF6">দিন ২৮</span><span class="day-type">🎉 Milestone</span><span class="day-title">১ মাস পর: কতজন নতুন শিক্ষার্থী? Thank You!</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== SCRIPT TEMPLATES ========== -->
+  <div class="section" id="sec3">
+
+    <div class="card">
+      <div class="card-title" style="color:#F59E0B">🎯 Hook Formula — সবচেয়ে গুরুত্বপূর্ণ</div>
+      <div class="script-step" style="border-color:#F59E0B">
+        <div class="step-label" style="color:#F59E0B">Hook (0–3 sec) — চমকে দেওয়া প্রশ্ন বা statement</div>
+        <div class="step-example">"Accounting-এ সবাই এই একটা ভুল করে — তুমিও করছো?"</div>
+      </div>
+      <div class="script-step" style="border-color:#F59E0B">
+        <div class="step-label" style="color:#F59E0B">Promise (3–8 sec) — কী শিখবে সেটা বলো</div>
+        <div class="step-example">"আজ ৬০ সেকেন্ডে বুঝিয়ে দেব কেন ডেবিট মানে সবসময় বাড়া নয়"</div>
+      </div>
+      <div class="script-step" style="border-color:#F59E0B">
+        <div class="step-label" style="color:#F59E0B">Content (8–45 sec) — মূল শিক্ষা, সহজ ভাষায়</div>
+        <div class="step-example">"দেখো, ডেবিট আসলে একটা position — বাম দিক। Asset বাড়লে বাম দিকে লেখো..."</div>
+      </div>
+      <div class="script-step" style="border-color:#F59E0B; margin-bottom:0">
+        <div class="step-label" style="color:#F59E0B">CTA (45–60 sec) — Follow/Subscribe চাও</div>
+        <div class="step-example">"এরকম ট্রিক প্রতিদিন পেতে চাইলে Follow করো Antor Academy"</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title" style="color:#10B981">📊 Concept Short Template</div>
+      <div class="script-step" style="border-color:#10B981">
+        <div class="step-label" style="color:#10B981">শুরু</div>
+        <div class="step-example">"[Topic] নিয়ে confused? আজ সহজ করে দিচ্ছি"</div>
+      </div>
+      <div class="script-step" style="border-color:#10B981">
+        <div class="step-label" style="color:#10B981">সমস্যা</div>
+        <div class="step-example">"বেশিরভাগ ছাত্র মনে করে [ভুল ধারণা]..."</div>
+      </div>
+      <div class="script-step" style="border-color:#10B981">
+        <div class="step-label" style="color:#10B981">সমাধান</div>
+        <div class="step-example">"কিন্তু আসল ব্যাপার হলো [সঠিক ব্যাখ্যা] — উদাহরণ: [Real life example]"</div>
+      </div>
+      <div class="script-step" style="border-color:#10B981; margin-bottom:0">
+        <div class="step-label" style="color:#10B981">শেষ</div>
+        <div class="step-example">"এখন বুঝলে? প্রশ্ন থাকলে Comment করো!"</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title" style="color:#EF4444">🔥 Motivation Short Template</div>
+      <div class="script-step" style="border-color:#EF4444">
+        <div class="step-label" style="color:#EF4444">শুরু</div>
+        <div class="step-example">"Commerce নিয়েছো, বন্ধুরা হাসছে?"</div>
+      </div>
+      <div class="script-step" style="border-color:#EF4444">
+        <div class="step-label" style="color:#EF4444">Reality Check</div>
+        <div class="step-example">"জানো কি CA-দের Starting Salary কত?"</div>
+      </div>
+      <div class="script-step" style="border-color:#EF4444">
+        <div class="step-label" style="color:#EF4444">Inspire</div>
+        <div class="step-example">"[Success story বা Data দিয়ে প্রমাণ]"</div>
+      </div>
+      <div class="script-step" style="border-color:#EF4444; margin-bottom:0">
+        <div class="step-label" style="color:#EF4444">Call to Action</div>
+        <div class="step-example">"তোমার স্বপ্ন ছেড়ো না। আমরা একসাথে যাবো।"</div>
+      </div>
+    </div>
+
+    <div class="rules-box">
+      <div class="card-title" style="color:var(--gold);">⚡ Short Video-র Golden Rules</div>
+      <div class="rule-item"><span class="rule-num">১.</span><span>প্রথম ৩ সেকেন্ডে দর্শক আটকাতে হবে — নইলে scroll করবে</span></div>
+      <div class="rule-item"><span class="rule-num">২.</span><span>Caption/Subtitle অবশ্যই দাও — ৭০% মানুষ sound-off দেখে</span></div>
+      <div class="rule-item"><span class="rule-num">৩.</span><span>Video শেষে "Save করো" বলো — algorithm-এ কাজ করে</span></div>
+      <div class="rule-item"><span class="rule-num">৪.</span><span>সপ্তাহে একই সময়ে upload করো — audience habit তৈরি হয়</span></div>
+      <div class="rule-item"><span class="rule-num">৫.</span><span>First Comment নিজে করো: video-র key point লেখো</span></div>
+    </div>
+  </div>
+
+  <!-- ========== SEO & KEYWORDS ========== -->
+  <div class="section" id="sec4">
+
+    <div class="card">
+      <div class="card-title" style="color:var(--gold)">🔑 Primary Keywords — প্রতিটা Video Title-এ রাখো</div>
+      <div class="tag-row">
+        <span class="tag tag-green">Antor Academy</span>
+        <span class="tag tag-green">Antor Sir</span>
+        <span class="tag tag-green">HSC Accounting</span>
+        <span class="tag tag-green">SSC Finance</span>
+        <span class="tag tag-green">Commerce Bangladesh</span>
+        <span class="tag tag-green">HSC Business Studies</span>
+        <span class="tag tag-green">SSC Economics</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title" style="color:var(--green)">🔍 Secondary Keywords — Description-এ use করো</div>
+      <div class="tag-row">
+        <span class="tag tag-blue">Accounting সহজ বাংলায়</span>
+        <span class="tag tag-blue">HSC Commerce tips</span>
+        <span class="tag tag-blue">SSC Commerce preparation</span>
+        <span class="tag tag-blue">Journal Entry বাংলা</span>
+        <span class="tag tag-blue">Trial Balance শেখো</span>
+        <span class="tag tag-blue">Finance for beginners Bangladesh</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title" style="color:#A78BFA"># Hashtags — প্রতিটা video-তে ৫-৭টা দাও</div>
+      <div class="tag-row">
+        <span class="tag tag-purple">#AntorAcademy</span>
+        <span class="tag tag-purple">#HSCAccounting</span>
+        <span class="tag tag-purple">#SSCCommerce</span>
+        <span class="tag tag-purple">#AccountingBangla</span>
+        <span class="tag tag-purple">#CommerceStudents</span>
+        <span class="tag tag-purple">#HSCPreparation</span>
+        <span class="tag tag-purple">#AntorSir</span>
+        <span class="tag tag-purple">#BangladeshEducation</span>
+        <span class="tag tag-purple">#HSC2025</span>
+        <span class="tag tag-purple">#SSC2025</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title" style="color:var(--gold)">📋 Video Description Template</div>
+      <div class="code-box" id="descText">[Video-র বিষয় একলাইনে]
+
+এই Short-এ শিখবে:
+✅ [Point 1]
+✅ [Point 2]
+
+🎓 Antor Academy — SSC ও HSC Commerce শিক্ষার্থীদের জন্য
+📲 WhatsApp: [নম্বর]
+📘 Facebook: [Link]
+
+#AntorAcademy #HSCAccounting #SSCCommerce #AntorSir</div>
+      <button class="copy-btn" onclick="copyText('descText', this)">📋 Copy করো</button>
+    </div>
+  </div>
+
+  <!-- ========== GROWTH STRATEGY ========== -->
+  <div class="section" id="sec5">
+
+    <div class="growth-card">
+      <div class="phase-header">
+        <div class="phase-icon">🚀</div>
+        <div>
+          <div class="phase-label">Week 1–2</div>
+          <div class="phase-title">Comeback Signal পাঠাও</div>
+        </div>
+      </div>
+      <div class="tip-item"><span class="tip-arrow">→</span><span>প্রথম ভিডিওতে নিজেকে re-introduce করো</span></div>
+      <div class="tip-item"><span class="tip-arrow">→</span><span>পুরনো subscribers-দের tag করার appeal করো</span></div>
+      <div class="tip-item"><span class="tip-arrow">→</span><span>Facebook Group ও Page-এ cross-post করো</span></div>
+      <div class="tip-item"><span class="tip-arrow">→</span><span>WhatsApp Status-এ Shorts শেয়ার করো</span></div>
+    </div>
+
+    <div class="growth-card">
+      <div class="phase-header">
+        <div class="phase-icon">📣</div>
+        <div>
+          <div class="phase-label">Week 3–4</div>
+          <div class="phase-title">Engagement বাড়াও</div>
+        </div>
+      </div>
+      <div class="tip-item"><span class="tip-arrow">→</span><span>প্রতিটা comment-এর reply দাও প্রথম ৪৮ ঘণ্টায়</span></div>
+      <div class="tip-item"><span class="tip-arrow">→</span><span>Community Post-এ Poll করো</span></div>
+      <div class="tip-item"><span class="tip-arrow">→</span><span>"আমাকে একটা প্রশ্ন করো" — Q&A Shorts করো</span></div>
+      <div class="tip-item"><span class="tip-arrow">→</span><span>Comment থেকে বাছাই করে video বানাও</span></div>
+    </div>
+
+    <div class="growth-card">
+      <div class="phase-header">
+        <div class="phase-icon">📈</div>
+        <div>
+          <div class="phase-label">Month 2</div>
+          <div class="phase-title">Algorithm Hack</div>
+        </div>
+      </div>
+      <div class="tip-item"><span class="tip-arrow">→</span><span>Shorts Daily + ১টা Long Video Weekly করো</span></div>
+      <div class="tip-item"><span class="tip-arrow">→</span><span>প্রথম ৩ সেকেন্ডের Hook নিখুঁত রাখো</span></div>
+      <div class="tip-item"><span class="tip-arrow">→</span><span>Thumbnail-এ বড় বাংলা text + তোমার face রাখো</span></div>
+      <div class="tip-item"><span class="tip-arrow">→</span><span>Video 55–58 সেকেন্ড রাখো (60 নয়)</span></div>
+    </div>
+
+    <div class="growth-card">
+      <div class="phase-header">
+        <div class="phase-icon">💰</div>
+        <div>
+          <div class="phase-label">Month 3+</div>
+          <div class="phase-title">Monetization Path</div>
+        </div>
+      </div>
+      <div class="tip-item"><span class="tip-arrow">→</span><span>1,000 Subscribers + 4,000 Watch Hours target</span></div>
+      <div class="tip-item"><span class="tip-arrow">→</span><span>CA Journey sub-brand চালু করো</span></div>
+      <div class="tip-item"><span class="tip-arrow">→</span><span>Course/Batch enrollment শুরু করো</span></div>
+      <div class="tip-item"><span class="tip-arrow">→</span><span>Brand deal: Study material companies</span></div>
+    </div>
+
+    <div class="target-box">
+      <div style="font-size:28px; margin-bottom:6px;">🎯</div>
+      <div style="font-size:17px; font-weight:800; color:var(--gold); margin-bottom:4px;">৩ মাসের Target</div>
+      <div style="font-size:13px; color:var(--text2);">Consistent daily upload হলে এটা অর্জনযোগ্য</div>
+      <div class="target-grid">
+        <div class="target-item">
+          <div class="target-val">১,০০০+</div>
+          <div class="target-label">Subscribers</div>
+        </div>
+        <div class="target-item">
+          <div class="target-val">৫০০+</div>
+          <div class="target-label">Daily Views</div>
+        </div>
+        <div class="target-item">
+          <div class="target-val">১০০+</div>
+          <div class="target-label">Active Students</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /content -->
+
+<script>
+  function showTab(i) {
+    document.querySelectorAll('.section').forEach((s, j) => {
+      s.classList.toggle('active', j === i);
+    });
+    document.querySelectorAll('.tab').forEach((t, j) => {
+      t.classList.toggle('active', j === i);
+    });
+  }
+
+  function toggleWeek(header) {
+    const body = header.nextElementSibling;
+    const arrow = header.querySelector('.week-arrow');
+    const isOpen = body.classList.contains('open');
+    body.classList.toggle('open', !isOpen);
+    arrow.classList.toggle('open', !isOpen);
+  }
+
+  function toggleCheck(el) {
+    el.classList.toggle('done');
+    const box = el.querySelector('.check-box');
+    box.textContent = el.classList.contains('done') ? '✓' : '';
+  }
+
+  function copyText(id, btn) {
+    const text = document.getElementById(id).textContent;
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = '✅ Copied!';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = '📋 Copy করো';
+        btn.classList.remove('copied');
+      }, 2000);
+    });
+  }
+</script>
+</body>
+</html>
